@@ -4,291 +4,319 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNIQUE REPORT</title>
+<title>UNIQUE REPORT - Master</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5f9;color:#102a43;font-family:Arial,sans-serif}
 header{background:#00152a;color:white;padding:18px}
 header h2{margin:0;font-size:23px}
 header p{margin:6px 0 0;color:#bfdafe;font-size:12px}
-main{max-width:1100px;margin:auto;padding:16px}
-h3{margin:8px 0 14px}
-.tabs,.actions{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
-button{border:0;border-radius:7px;padding:12px 16px;background:#00152a;color:white;font-weight:600;cursor:pointer}
+main{max-width:1150px;margin:auto;padding:14px}
+.panel{background:white;border:1px solid #d5deea;border-radius:12px;padding:15px;margin:12px 0}
+h3{margin:5px 0 14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{border:0;border-radius:7px;padding:11px 14px;background:#00152a;color:white;font-weight:600;cursor:pointer}
 button.secondary{background:white;color:#102a43;border:1px solid #c3c6ce}
-button.danger{background:#ba1a1a;color:white}
-.panel{background:white;border:1px solid #d5deea;border-radius:12px;padding:16px;margin:12px 0}
+button.danger{background:#ba1a1a}
+button.active{background:#44617d}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{font-size:14px;display:block;margin-bottom:6px}
-input{width:100%;padding:13px;border:1px solid #c3c6ce;border-radius:8px;font-size:16px}
 .field{min-width:0}
 .wide{grid-column:1/-1}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:11px;border-bottom:1px solid #e2e8f0;font-size:13px}
-th{background:#edf4ff}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+input,select{width:100%;padding:12px;border:1px solid #c3c6ce;border-radius:7px;font-size:15px;background:white;color:#102a43}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.small{font-size:12px;color:#64748b}
 .tablewrap{overflow:auto}
-.small{color:#64748b;font-size:13px}
-.active{background:#44617d}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0;font-size:13px}
+th{background:#edf4ff}
 #message{font-weight:600}
-@media(max-width:550px){
-.grid{grid-template-columns:1fr}
-.wide{grid-column:auto}
-main{padding:10px}
-}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:9px}}
 </style>
 </head>
 <body>
-
 <header>
 <h2>UNIQUE REPORT</h2>
 <p>Smart Silver Jewellery Business & Accounting</p>
 </header>
 
 <main>
-<h3>Master Directory — Customer & Karigar</h3>
-<p class="small">ग्राहक और कारीगर मास्टर • Party Management</p>
+<h3>MASTER DIRECTORY</h3>
+<p class="small">All Business Masters | सभी मास्टर</p>
 
-<div class="tabs">
-<button id="customerTab" onclick="changeType('Customer')">Customer Master</button>
-<button id="karigarTab" class="secondary" onclick="changeType('Karigar')">Karigar Master</button>
-</div>
+<div class="tabs" id="masterTabs"></div>
 
 <section class="panel">
-<h3 id="formTitle">Customer Master Form</h3>
-
-<form id="partyForm" onsubmit="return false">
-<div class="grid">
-
-<div class="field wide">
-<label>Party Name *</label>
-<input id="name" required placeholder="Enter party name">
-</div>
-
-<div class="field">
-<label>Mobile Number *</label>
-<input id="mobile" required inputmode="tel" placeholder="Mobile number">
-</div>
-
-<div class="field">
-<label>Contact Person</label>
-<input id="contact" placeholder="Contact person">
-</div>
-
-<div class="field">
-<label>GST Number</label>
-<input id="gst" placeholder="GSTIN (optional)">
-</div>
-
-<div class="field">
-<label>Assigned Salesman</label>
-<input id="salesman" placeholder="Salesman name">
-</div>
-
-<div class="field wide">
-<label>Address</label>
-<input id="address" placeholder="Full address">
-</div>
-
-<div class="field">
-<label>City</label>
-<input id="city" placeholder="City">
-</div>
-
-<div class="field">
-<label>State</label>
-<input id="state" placeholder="State">
-</div>
-
-</div>
-
+<h3 id="formTitle">Customer Master</h3>
+<form id="masterForm" onsubmit="return false">
+<div class="grid" id="fields"></div>
 <div class="actions">
-<button type="button" id="saveBtn" onclick="saveParty()">Save Customer</button>
-<button type="button" class="secondary" onclick="resetForm()">Clear Form</button>
+<button type="button" id="saveBtn" onclick="saveRecord()">Save Record</button>
+<button type="button" class="secondary" onclick="clearForm()">Clear Form</button>
 </div>
-
-<p class="small" id="message">Date: -</p>
+<p id="message" class="small">Enter details and save.</p>
 </form>
 </section>
 
 <section class="panel">
-<h3>Search & Previous Records</h3>
-<input id="search" placeholder="Search Party Name, Mobile, City or GST..." oninput="render()">
-
+<h3 id="listTitle">Previous Records</h3>
+<input id="search" placeholder="Search records..." oninput="render()">
 <div class="tablewrap">
 <table>
-<thead>
-<tr>
-<th>Party Name</th>
-<th>Mobile</th>
-<th>Contact Person</th>
-<th>GSTIN</th>
-<th>City</th>
-<th>Salesman</th>
-<th>Actions</th>
-</tr>
-</thead>
+<thead id="tableHead"></thead>
 <tbody id="records"></tbody>
 </table>
 </div>
-<p class="small" id="count"></p>
+<p id="count" class="small"></p>
 </section>
 </main>
 
 <script>
-let type = 'Customer';
-let editing = null;
-const key = 'unique_report_parties_v1';
+const oldPartyKey='unique_report_parties_v1';
+const dataKey='unique_report_all_masters_v1';
 
-const $ = id => document.getElementById(id);
+const masters={
+Customer:[
+['name','Party Name','text',true],
+['mobile','Mobile Number','tel',true],
+['contact','Contact Person','text'],
+['gst','GST Number','text'],
+['address','Address','text'],
+['city','City','text'],
+['state','State','text'],
+['salesman','Handled By Salesman','text']
+],
+Karigar:[
+['name','Karigar Name','text',true],
+['mobile','Mobile Number','tel',true],
+['contact','Contact Person','text'],
+['gst','GST Number','text'],
+['address','Address','text'],
+['city','City','text'],
+['state','State','text'],
+['salesman','Handled By Salesman','text']
+],
+Item:[
+['head','Item Head','text',true],
+['subitem','Sub-Item','text',true],
+['group','Group','text'],
+['touch','Default Touch %','number'],
+['saleOption','Sale Option','select',true,['Per Gram','Per Piece']]
+],
+Salesman:[
+['name','Salesman Name','text',true],
+['mobile','Mobile Number','tel'],
+['joinDate','Join Date','date'],
+['employeeId','ID','text'],
+['status','Status','select',true,['Active','Inactive']]
+],
+Bank:[
+['name','Bank Name','text',true],
+['branch','Branch Name','text'],
+['account','Account Name / Number','text'],
+['ifsc','IFSC Code','text'],
+['opening','Opening Balance','number']
+],
+Cash:[
+['name','Cash Account Name','text',true],
+['opening','Opening Balance','number'],
+['remark','Remark','text']
+],
+Courier:[
+['name','Courier Name','text',true],
+['mobile','Contact Number','tel'],
+['address','Address','text']
+],
+Expenses:[
+['name','Expense Category','text',true],
+['description','Description','text'],
+['status','Status','select',true,['Active','Inactive']]
+]
+};
 
-let parties = [];
+let current='Customer';
+let editing=null;
+let data={};
 
-try {
-  parties = JSON.parse(localStorage.getItem(key) || '[]');
-  if (!Array.isArray(parties)) parties = [];
-} catch(e) {
-  parties = [];
+try{
+ data=JSON.parse(localStorage.getItem(dataKey)||'{}');
+ if(!data||typeof data!=='object'||Array.isArray(data))data={};
+}catch(e){data={};}
+
+Object.keys(masters).forEach(k=>{
+ if(!Array.isArray(data[k]))data[k]=[];
+});
+
+try{
+ const old=JSON.parse(localStorage.getItem(oldPartyKey)||'[]');
+ if(Array.isArray(old)){
+  ['Customer','Karigar'].forEach(type=>{
+   if(data[type].length===0){
+    data[type]=old.filter(p=>p.type===type).map(p=>({
+     name:p.name||'',
+     mobile:p.mobile||'',
+     contact:p.contact||'',
+     gst:p.gst||'',
+     address:p.address||'',
+     city:p.city||'',
+     state:p.state||'',
+     salesman:p.salesman||'',
+     date:p.date||''
+    }));
+   }
+  });
+ }
+}catch(e){}
+
+function persist(){
+ localStorage.setItem(dataKey,JSON.stringify(data));
 }
 
-function persist() {
-  localStorage.setItem(key, JSON.stringify(parties));
+function buildTabs(){
+ document.getElementById('masterTabs').innerHTML=
+ Object.keys(masters).map(k=>
+ `<button type="button" class="${k===current?'active':'secondary'}"
+ onclick="openMaster('${k}')">${k} Master</button>`
+ ).join('');
 }
 
-function changeType(t) {
-  type = t;
-  editing = null;
-  $('customerTab').className = t === 'Customer' ? 'active' : 'secondary';
-  $('karigarTab').className = t === 'Karigar' ? 'active' : 'secondary';
-  $('formTitle').textContent = t + ' Master Form';
-  resetForm();
+function openMaster(k){
+ current=k;
+ editing=null;
+ buildTabs();
+ document.getElementById('formTitle').textContent=k+' Master Form';
+ document.getElementById('listTitle').textContent=k+' Records';
+ document.getElementById('search').value='';
+ buildFields();
+ clearForm();
+ render();
+}
+
+function buildFields(){
+ const area=document.getElementById('fields');
+ area.innerHTML=masters[current].map(f=>{
+  let id=f[0],label=f[1],type=f[2],required=f[3]===true;
+  let control='';
+
+  if(type==='select'){
+   control=`<select id="${id}" ${required?'required':''}>
+   <option value="">Select ${label}</option>
+   ${f[4].map(v=>`<option value="${v}">${v}</option>`).join('')}
+   </select>`;
+  }else{
+   control=`<input id="${id}" type="${type}" ${required?'required':''}
+   ${type==='number'?'step="any"':''} placeholder="Enter ${label}">`;
+  }
+
+  let wide=['address','description'].includes(id)?'wide':'';
+  return `<div class="field ${wide}">
+  <label>${label}${required?' *':''}</label>${control}</div>`;
+ }).join('');
+}
+
+function clearForm(){
+ document.getElementById('masterForm').reset();
+ editing=null;
+ document.getElementById('saveBtn').textContent='Save '+current;
+ document.getElementById('message').textContent=
+ 'Date: '+new Date().toLocaleDateString('en-IN');
+}
+
+function saveRecord(){
+ const form=document.getElementById('masterForm');
+ if(!form.checkValidity()){
+  form.reportValidity();
+  return;
+ }
+
+ const record={};
+ masters[current].forEach(f=>{
+  let el=document.getElementById(f[0]);
+  record[f[0]]=el.value.trim();
+ });
+
+ record.date=new Date().toISOString();
+
+ if(editing===null){
+  data[current].push(record);
+ }else{
+  data[current][editing]=record;
+ }
+
+ try{
+  persist();
   render();
+  clearForm();
+  document.getElementById('message').textContent=
+  current+' saved successfully!';
+ }catch(e){
+  if(editing===null)data[current].pop();
+  document.getElementById('message').textContent=
+  'Save error: '+e.message;
+ }
 }
 
-function resetForm() {
-  $('partyForm').reset();
-  editing = null;
-  $('saveBtn').textContent = 'Save ' + type;
-  $('message').textContent = 'Date: ' + new Date().toLocaleDateString('en-IN');
+function editRecord(i){
+ const record=data[current][i];
+ if(!record)return;
+
+ editing=i;
+ masters[current].forEach(f=>{
+  document.getElementById(f[0]).value=record[f[0]]||'';
+ });
+
+ document.getElementById('saveBtn').textContent='Save Changes';
+ document.getElementById('message').textContent='Editing record';
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function saveParty() {
-  const form = $('partyForm');
+function deleteRecord(i){
+ if(!confirm('Delete this record?'))return;
 
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
+ const old=data[current][i];
+ data[current].splice(i,1);
 
-  const p = {
-    type: type,
-    name: $('name').value.trim(),
-    mobile: $('mobile').value.trim(),
-    contact: $('contact').value.trim(),
-    gst: $('gst').value.trim().toUpperCase(),
-    salesman: $('salesman').value.trim(),
-    address: $('address').value.trim(),
-    city: $('city').value.trim(),
-    state: $('state').value.trim(),
-    date: new Date().toISOString()
-  };
-
-  if (!p.name || !p.mobile) {
-    $('message').textContent = 'Party Name aur Mobile Number bhariye.';
-    return;
-  }
-
-  const oldEditing = editing;
-
-  if (editing !== null) {
-    parties[editing] = p;
-  } else {
-    parties.push(p);
-  }
-
-  try {
-    persist();
-    render();
-    resetForm();
-    $('message').textContent = type + ' saved successfully!';
-  } catch(error) {
-    if (oldEditing !== null) {
-      $('message').textContent = 'Save error: ' + error.message;
-    } else {
-      parties.pop();
-      $('message').textContent = 'Save error: ' + error.message;
-    }
-  }
+ try{
+  persist();
+  render();
+  clearForm();
+  document.getElementById('message').textContent='Record deleted.';
+ }catch(e){
+  data[current].splice(i,0,old);
+  document.getElementById('message').textContent='Delete error.';
+ }
 }
 
-function editParty(i) {
-  const p = parties[i];
-  if (!p || p.type !== type) return;
-
-  editing = i;
-
-  ['name','mobile','contact','gst','salesman','address','city','state']
-  .forEach(k => $(k).value = p[k] || '');
-
-  $('saveBtn').textContent = 'Save Changes';
-  $('message').textContent = 'Editing existing party';
-
-  window.scrollTo({top:0,behavior:'smooth'});
+function esc(v){
+ return String(v??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
 
-function deleteParty(i) {
-  if (!confirm('Delete this party record?')) return;
+function render(){
+ const fields=masters[current];
+ const q=document.getElementById('search').value.toLowerCase();
 
-  const old = parties[i];
-  parties.splice(i,1);
+ document.getElementById('tableHead').innerHTML=
+ '<tr>'+fields.map(f=>`<th>${esc(f[1])}</th>`).join('')+
+ '<th>Actions</th></tr>';
 
-  try {
-    persist();
-    render();
-    resetForm();
-    $('message').textContent = 'Record deleted successfully.';
-  } catch(e) {
-    parties.splice(i,0,old);
-    $('message').textContent = 'Delete error: ' + e.message;
-  }
+ const rows=data[current].map((r,i)=>({r,i})).filter(x=>
+ fields.some(f=>String(x.r[f[0]]||'').toLowerCase().includes(q))
+ );
+
+ document.getElementById('records').innerHTML=rows.map(({r,i})=>
+ '<tr>'+fields.map(f=>`<td>${esc(r[f[0]])}</td>`).join('')+
+ `<td><button type="button" class="secondary" onclick="editRecord(${i})">Edit</button>
+ <button type="button" class="danger" onclick="deleteRecord(${i})">Delete</button></td></tr>`
+ ).join('');
+
+ document.getElementById('count').textContent=
+ rows.length+' '+current+' records';
 }
 
-function render() {
-  const q = $('search').value.toLowerCase();
-
-  const rows = parties
-    .map((p,i) => ({p,i}))
-    .filter(x => x.p.type === type &&
-      Object.values(x.p).join(' ').toLowerCase().includes(q));
-
-  $('records').innerHTML = rows.map(({p,i}) => `
-    <tr>
-      <td>${esc(p.name)}</td>
-      <td>${esc(p.mobile)}</td>
-      <td>${esc(p.contact)}</td>
-      <td>${esc(p.gst)}</td>
-      <td>${esc(p.city)}</td>
-      <td>${esc(p.salesman)}</td>
-      <td>
-        <button class="secondary" onclick="editParty(${i})">Edit</button>
-        <button class="danger" onclick="deleteParty(${i})">Delete</button>
-      </td>
-    </tr>
-  `).join('');
-
-  $('count').textContent = rows.length + ' ' + type + ' records';
-}
-
-function esc(v) {
-  return String(v || '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
-}
-
-changeType('Customer');
+buildTabs();
+openMaster('Customer');
 </script>
 </body>
 </html>
