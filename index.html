@@ -1,25 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UNIQUE REPORT</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172b4d}
-header{background:#102b50;color:white;padding:20px}
-header h2{margin:0;font-size:23px}
-header p{margin:7px 0 0;color:#cbd8e8;font-size:12px}
-main{padding:16px}
-h3{color:#173d68}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;border:1px solid #dce5ef;border-radius:12px;padding:18px 12px;min-height:90px;box-shadow:0 2px 7px #102b5010}
-.card strong{display:block;color:#153b68;font-size:15px}
-.card small{display:block;margin-top:8px;color:#73839a}
-button{border:0;border-radius:8px;background:#174b80;color:white;padding:11px 15px;font-size:14px}
-nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
-nav button{white-space:nowrap}
-footer{text-align:center;padding:22px;color:#77869a;font-size:12px}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#102a43;font-family:Arial,sans-serif}
+header{background:#00152a;color:white;padding:18px}
+header h2{margin:0;font-size:23px}header p{margin:6px 0 0;color:#bfdafe;font-size:12px}
+main{max-width:1100px;margin:auto;padding:16px}
+h3{margin:8px 0 14px}.tabs{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
+button{border:0;border-radius:7px;padding:11px 15px;background:#00152a;color:white;font-weight:600;cursor:pointer}
+button.secondary{background:white;color:#102a43;border:1px solid #c3c6ce}
+button.danger{background:#ba1a1a}
+.panel{background:white;border:1px solid #d5deea;border-radius:12px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
+input{width:100%;padding:12px;border:1px solid #c3c6ce;border-radius:7px;font-size:15px;background:white}
+.field{min-width:0}.wide{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #e2e8f0;font-size:13px}
+th{background:#edf4ff}.tablewrap{overflow:auto}
+.small{color:#64748b;font-size:12px}
+.active{background:#44617d!important;color:white!important}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:10px}}
 </style>
 </head>
 <body>
@@ -28,38 +34,90 @@ footer{text-align:center;padding:22px;color:#77869a;font-size:12px}
 <p>Smart Silver Jewellery Business & Accounting</p>
 </header>
 <main>
-<h3>Business Dashboard</h3>
-<p>Welcome to Unique Report</p>
-<nav>
-<button onclick="show('home')">Home</button>
-<button onclick="show('master')">Master</button>
-<button onclick="show('transaction')">Transaction</button>
-<button onclick="show('report')">Report</button>
-</nav>
-<section id="home">
-<div class="grid">
-<div class="card"><strong>Master</strong><small>Customer, Karigar, Item</small></div>
-<div class="card"><strong>Transaction</strong><small>Challan, Rate Cut, Stock JV</small></div>
-<div class="card"><strong>Report</strong><small>Sale, Purchase, Stock</small></div>
-<div class="card"><strong>Account Report</strong><small>Ledger & Balance Sheet</small></div>
-<div class="card"><strong>Utility</strong><small>Settings & Customization</small></div>
-<div class="card"><strong>Company</strong><small>Company Details</small></div>
+<h3>Master Directory — Customer & Karigar</h3>
+<p class="small">ग्राहक और कारीगर मास्टर • Party Management</p>
+<div class="tabs">
+<button id="customerTab" onclick="changeType('Customer')">Customer Master</button>
+<button id="karigarTab" class="secondary" onclick="changeType('Karigar')">Karigar Master</button>
 </div>
+<section class="panel">
+<h3 id="formTitle">Customer Master Form</h3>
+<form id="partyForm">
+<div class="grid">
+<div class="field wide"><label>Party Name *</label><input id="name" required placeholder="Enter party name"></div>
+<div class="field"><label>Mobile Number *</label><input id="mobile" required inputmode="tel" placeholder="Mobile number"></div>
+<div class="field"><label>Contact Person</label><input id="contact" placeholder="Contact person"></div>
+<div class="field"><label>GST Number</label><input id="gst" placeholder="GSTIN (optional)"></div>
+<div class="field"><label>Assigned Salesman</label><input id="salesman" placeholder="Salesman name"></div>
+<div class="field wide"><label>Address</label><input id="address" placeholder="Full address"></div>
+<div class="field"><label>City</label><input id="city" placeholder="City"></div>
+<div class="field"><label>State</label><input id="state" placeholder="State"></div>
+</div>
+<div class="actions">
+<button type="submit" id="saveBtn">Save Party</button>
+<button type="button" class="secondary" onclick="resetForm()">Clear Form</button>
+</div>
+<p class="small" id="message">Date and party records are stored in this browser.</p>
+</form>
 </section>
-<section id="other" hidden>
-<h3 id="sectionTitle"></h3>
-<p>Next development step: working forms and accounting database.</p>
-<button onclick="show('home')">Back to Home</button>
+<section class="panel">
+<h3>Search & Previous Records</h3>
+<input id="search" placeholder="Search Party Name, Mobile, City or GST..." oninput="render()">
+<div class="tablewrap">
+<table>
+<thead><tr><th>Party Name</th><th>Mobile</th><th>Contact Person</th><th>GSTIN</th><th>City</th><th>Salesman</th><th>Actions</th></tr></thead>
+<tbody id="records"></tbody>
+</table>
+</div>
+<p class="small" id="count"></p>
 </section>
 </main>
-<footer>UNIQUE REPORT • Silver Jewellery Accounting</footer>
 <script>
-function show(page){
-document.getElementById('home').hidden=page!=='home';
-document.getElementById('other').hidden=page==='home';
-document.getElementById('sectionTitle').textContent=
-page==='master'?'Master':page==='transaction'?'Transaction':'Report';
+let type='Customer',editing=null;
+const key='unique_report_parties_v1';
+let parties=JSON.parse(localStorage.getItem(key)||'[]');
+function persist(){localStorage.setItem(key,JSON.stringify(parties))}
+function changeType(t){
+type=t;editing=null;
+customerTab.className=t==='Customer'?'active':'secondary';
+karigarTab.className=t==='Karigar'?'active':'secondary';
+formTitle.textContent=t+' Master Form';
+saveBtn.textContent='Save '+t;resetForm();render();
 }
+function resetForm(){
+partyForm.reset();editing=null;
+saveBtn.textContent='Save '+type;
+message.textContent='Date: '+new Date().toLocaleDateString('en-IN');
+}
+partyForm.addEventListener('submit',e=>{
+e.preventDefault();
+let p={type,name:name.value.trim(),mobile:mobile.value.trim(),contact:contact.value.trim(),gst:gst.value.trim().toUpperCase(),salesman:salesman.value.trim(),address:address.value.trim(),city:city.value.trim(),state:state.value.trim(),date:new Date().toISOString()};
+if(!p.name||!p.mobile)return;
+if(editing!==null)parties[editing]=p;else parties.push(p);
+persist();resetForm();render();
+message.textContent=type+' saved successfully.';
+});
+function editParty(i){
+let p=parties[i];if(!p)return;
+if(p.type!==type)return;
+editing=i;
+['name','mobile','contact','gst','salesman','address','city','state'].forEach(k=>document.getElementById(k).value=p[k]||'');
+saveBtn.textContent='Save Changes';
+message.textContent='Editing existing party';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteParty(i){
+if(!confirm('Delete this party record?'))return;
+parties.splice(i,1);persist();render();resetForm();
+}
+function render(){
+let q=search.value.toLowerCase();
+let rows=parties.map((p,i)=>({p,i})).filter(x=>x.p.type===type&&Object.values(x.p).join(' ').toLowerCase().includes(q));
+records.innerHTML=rows.map(({p,i})=>`<tr><td>${esc(p.name)}</td><td>${esc(p.mobile)}</td><td>${esc(p.contact)}</td><td>${esc(p.gst)}</td><td>${esc(p.city)}</td><td>${esc(p.salesman)}</td><td><button class="secondary" onclick="editParty(${i})">Edit</button> <button class="danger" onclick="deleteParty(${i})">Delete</button></td></tr>`).join('');
+count.textContent=rows.length+' '+type+' records';
+}
+function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+changeType('Customer');
 </script>
 </body>
 </html>
