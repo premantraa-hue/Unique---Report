@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIQUE REPORT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172b4d}
+header{background:#102b50;color:white;padding:20px}
+header h2{margin:0;font-size:23px}
+header p{margin:7px 0 0;color:#cbd8e8;font-size:12px}
+main{padding:16px}
+h3{color:#173d68}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;border:1px solid #dce5ef;border-radius:12px;padding:18px 12px;min-height:90px;box-shadow:0 2px 7px #102b5010}
+.card strong{display:block;color:#153b68;font-size:15px}
+.card small{display:block;margin-top:8px;color:#73839a}
+button{border:0;border-radius:8px;background:#174b80;color:white;padding:11px 15px;font-size:14px}
+nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
+nav button{white-space:nowrap}
+footer{text-align:center;padding:22px;color:#77869a;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h2>UNIQUE REPORT</h2>
+<p>Smart Silver Jewellery Business & Accounting</p>
+</header>
+<main>
+<h3>Business Dashboard</h3>
+<p>Welcome to Unique Report</p>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('master')">Master</button>
+<button onclick="show('transaction')">Transaction</button>
+<button onclick="show('report')">Report</button>
+</nav>
+<section id="home">
+<div class="grid">
+<div class="card"><strong>Master</strong><small>Customer, Karigar, Item</small></div>
+<div class="card"><strong>Transaction</strong><small>Challan, Rate Cut, Stock JV</small></div>
+<div class="card"><strong>Report</strong><small>Sale, Purchase, Stock</small></div>
+<div class="card"><strong>Account Report</strong><small>Ledger & Balance Sheet</small></div>
+<div class="card"><strong>Utility</strong><small>Settings & Customization</small></div>
+<div class="card"><strong>Company</strong><small>Company Details</small></div>
+</div>
+</section>
+<section id="other" hidden>
+<h3 id="sectionTitle"></h3>
+<p>Next development step: working forms and accounting database.</p>
+<button onclick="show('home')">Back to Home</button>
+</section>
+</main>
+<footer>UNIQUE REPORT • Silver Jewellery Accounting</footer>
+<script>
+function show(page){
+document.getElementById('home').hidden=page!=='home';
+document.getElementById('other').hidden=page==='home';
+document.getElementById('sectionTitle').textContent=
+page==='master'?'Master':page==='transaction'?'Transaction':'Report';
+}
+</script>
+</body>
+</html>
