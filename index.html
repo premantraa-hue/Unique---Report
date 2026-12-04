@@ -1,322 +1,101 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNIQUE REPORT - Master</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIQUE REPORT</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#102a43;font-family:Arial,sans-serif}
-header{background:#00152a;color:white;padding:18px}
-header h2{margin:0;font-size:23px}
-header p{margin:6px 0 0;color:#bfdafe;font-size:12px}
-main{max-width:1150px;margin:auto;padding:14px}
-.panel{background:white;border:1px solid #d5deea;border-radius:12px;padding:15px;margin:12px 0}
-h3{margin:5px 0 14px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-button{border:0;border-radius:7px;padding:11px 14px;background:#00152a;color:white;font-weight:600;cursor:pointer}
-button.secondary{background:white;color:#102a43;border:1px solid #c3c6ce}
-button.danger{background:#ba1a1a}
-button.active{background:#44617d}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{min-width:0}
-.wide{grid-column:1/-1}
-label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
-input,select{width:100%;padding:12px;border:1px solid #c3c6ce;border-radius:7px;font-size:15px;background:white;color:#102a43}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.small{font-size:12px;color:#64748b}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0;font-size:13px}
-th{background:#edf4ff}
-#message{font-weight:600}
-@media(max-width:550px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:9px}}
-</style>
-</head>
-<body>
-<header>
-<h2>UNIQUE REPORT</h2>
-<p>Smart Silver Jewellery Business & Accounting</p>
-</header>
-
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#102a43;font-family:Arial,sans-serif}header{background:#00152a;color:white;padding:18px}header h2{margin:0;font-size:23px}header p{margin:6px 0 0;color:#bfdafe;font-size:12px}main{max-width:1150px;margin:auto;padding:14px}.panel{background:white;border:1px solid #d5deea;border-radius:12px;padding:15px;margin:12px 0}h3{margin:5px 0 14px}.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{border:0;border-radius:7px;padding:11px 14px;background:#00152a;color:white;font-weight:600;cursor:pointer}button.secondary{background:white;color:#102a43;border:1px solid #c3c6ce}button.danger{background:#ba1a1a}button.active{background:#44617d}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}.wide{grid-column:1/-1}label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}input,select,textarea{width:100%;padding:12px;border:1px solid #c3c6ce;border-radius:7px;font-size:15px;background:white;color:#102a43}textarea{min-height:65px}.small{font-size:12px;color:#64748b}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0;font-size:13px}th{background:#edf4ff}.hidden{display:none!important}.notice{padding:10px;background:#fff7dd;border-radius:8px;font-size:12px}.totals{display:flex;gap:14px;flex-wrap:wrap;font-weight:bold;margin-top:12px}.itemrow{border:1px solid #dbe4ef;border-radius:9px;padding:10px;margin:10px 0}.itemgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.itemgrid label{font-size:11px}.itemgrid input,.itemgrid select{padding:9px;font-size:13px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.itemgrid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:9px}}
+</style></head>
+<body><header><h2>UNIQUE REPORT</h2><p>Smart Silver Jewellery Business & Accounting</p></header>
 <main>
-<h3>MASTER DIRECTORY</h3>
-<p class="small">All Business Masters | सभी मास्टर</p>
-
-<div class="tabs" id="masterTabs"></div>
-
-<section class="panel">
-<h3 id="formTitle">Customer Master</h3>
-<form id="masterForm" onsubmit="return false">
-<div class="grid" id="fields"></div>
-<div class="actions">
-<button type="button" id="saveBtn" onclick="saveRecord()">Save Record</button>
-<button type="button" class="secondary" onclick="clearForm()">Clear Form</button>
-</div>
-<p id="message" class="small">Enter details and save.</p>
-</form>
+<div class="tabs"><button id="masterNav" onclick="showSection('master')">Master</button><button id="transNav" onclick="showSection('transaction')">Transaction</button></div>
+<section id="masterSection">
+<h3>MASTER DIRECTORY</h3><p class="small">All Business Masters | सभी मास्टर</p><div class="tabs" id="masterTabs"></div>
+<section class="panel"><h3 id="formTitle">Customer Master</h3><form id="masterForm" onsubmit="return false"><div class="grid" id="fields"></div><div class="actions"><button type="button" id="saveBtn" onclick="saveRecord()">Save Record</button><button type="button" class="secondary" onclick="clearForm()">Clear Form</button></div><p id="message" class="small">Enter details and save.</p></form></section>
+<section class="panel"><h3 id="listTitle">Previous Records</h3><input id="search" placeholder="Search records..." oninput="render()"><div class="tablewrap"><table><thead id="tableHead"></thead><tbody id="records"></tbody></table></div><p id="count" class="small"></p></section>
 </section>
-
-<section class="panel">
-<h3 id="listTitle">Previous Records</h3>
-<input id="search" placeholder="Search records..." oninput="render()">
-<div class="tablewrap">
-<table>
-<thead id="tableHead"></thead>
-<tbody id="records"></tbody>
-</table>
+<section id="transactionSection" class="hidden">
+<h3>TRANSACTION DIRECTORY</h3><p class="small">Challan, Stock, Cash, Bank & Expenses</p><div class="tabs" id="transTabs"></div>
+<section class="panel"><h3 id="txTitle">Customer Out Challan / Sale</h3>
+<div class="grid">
+<div class="field"><label>Party</label><select id="txParty"></select></div>
+<div class="field"><label>Date</label><input type="date" id="txDate"></div>
+<div class="field"><label>Voucher Number</label><input id="txNo" readonly></div>
+<div class="field"><label>Salesman</label><select id="txSalesman"></select></div>
+<div class="field" id="rateField"><label>Silver Rate (₹ per gram)</label><input type="number" step="any" id="silverRate" oninput="calcAll()"></div>
+<div class="field" id="gstField"><label>GST % (optional)</label><input type="number" step="any" id="gst" value="0" oninput="calcAll()"></div>
+<div class="field" id="courierField"><label>Delivery Type</label><select id="delivery" onchange="toggleCourier()"><option>Office</option><option>Courier</option></select></div>
+<div class="field hidden" id="courierSelectField"><label>Courier</label><select id="courier"></select></div>
+<div class="field" id="courierChargeField"><label>Courier Charge ₹</label><input type="number" id="courierCharge" value="0" oninput="calcAll()"></div>
+<div class="field" id="fineField"><label>Fine Weight (for Rate Cut / Stock JV)</label><input type="number" id="txFine" step="any"></div>
+<div class="field" id="amountField"><label>Amount ₹</label><input type="number" id="txAmount" step="any"></div>
+<div class="field" id="typeField"><label>Type / Mode</label><select id="txMode"><option>Cash</option><option>Bank</option></select></div>
+<div class="field" id="directionField"><label>DR / CR</label><select id="txDirection"><option>DR</option><option>CR</option></select></div>
+<div class="field wide"><label>Remark</label><input id="txRemark"></div></div>
+<div id="itemsArea"><div class="actions"><b>Item Details</b><button type="button" class="secondary" onclick="addItem()">+ Add Item</button></div><div id="itemRows"></div></div>
+<div id="cashRound" class="grid">
+<div class="field"><label>Cash Received ₹</label><input type="number" id="cashReceived" value="0" step="any" oninput="cashDirection('received')"></div>
+<div class="field"><label>Cash Payment ₹</label><input type="number" id="cashPayment" value="0" step="any" oninput="cashDirection('payment')"></div>
+<div class="field"><label>Round Off (+ / −) ₹</label><input type="number" id="roundOff" value="0" step="any" oninput="calcAll()"></div>
 </div>
-<p id="count" class="small"></p>
+<div class="totals" id="totals"></div>
+<div class="actions"><button type="button" onclick="saveTx()">Save Transaction</button><button class="secondary" type="button" onclick="newTx()">New / Clear</button></div><p id="txMessage" class="small"></p>
 </section>
-</main>
-
+<section class="panel"><h3>Saved Transactions</h3><input id="txSearch" placeholder="Search voucher / party..." oninput="renderTxList()"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Voucher</th><th>Type</th><th>Party</th><th>Amount ₹</th><th>Status</th><th>Action</th></tr></thead><tbody id="txList"></tbody></table></div><p class="small" id="txCount"></p></section>
+</section></main>
 <script>
-const oldPartyKey='unique_report_parties_v1';
-const dataKey='unique_report_all_masters_v1';
-
+const oldPartyKey='unique_report_parties_v1',dataKey='unique_report_all_masters_v1',txKey='unique_report_transactions_v1';
 const masters={
-Customer:[
-['name','Party Name','text',true],
-['mobile','Mobile Number','tel',true],
-['contact','Contact Person','text'],
-['gst','GST Number','text'],
-['address','Address','text'],
-['city','City','text'],
-['state','State','text'],
-['salesman','Handled By Salesman','text']
-],
-Karigar:[
-['name','Karigar Name','text',true],
-['mobile','Mobile Number','tel',true],
-['contact','Contact Person','text'],
-['gst','GST Number','text'],
-['address','Address','text'],
-['city','City','text'],
-['state','State','text'],
-['salesman','Handled By Salesman','text']
-],
-Item:[
-['head','Item Head','text',true],
-['subitem','Sub-Item','text',true],
-['group','Group','text'],
-['touch','Default Touch %','number'],
-['saleOption','Sale Option','select',true,['Per Gram','Per Piece']]
-],
-Salesman:[
-['name','Salesman Name','text',true],
-['mobile','Mobile Number','tel'],
-['joinDate','Join Date','date'],
-['employeeId','ID','text'],
-['status','Status','select',true,['Active','Inactive']]
-],
-Bank:[
-['name','Bank Name','text',true],
-['branch','Branch Name','text'],
-['account','Account Name / Number','text'],
-['ifsc','IFSC Code','text'],
-['opening','Opening Balance','number']
-],
-Cash:[
-['name','Cash Account Name','text',true],
-['opening','Opening Balance','number'],
-['remark','Remark','text']
-],
-Courier:[
-['name','Courier Name','text',true],
-['mobile','Contact Number','tel'],
-['address','Address','text']
-],
-Expenses:[
-['name','Expense Category','text',true],
-['description','Description','text'],
-['status','Status','select',true,['Active','Inactive']]
-]
-};
-
-let current='Customer';
-let editing=null;
-let data={};
-
-try{
- data=JSON.parse(localStorage.getItem(dataKey)||'{}');
- if(!data||typeof data!=='object'||Array.isArray(data))data={};
-}catch(e){data={};}
-
-Object.keys(masters).forEach(k=>{
- if(!Array.isArray(data[k]))data[k]=[];
-});
-
-try{
- const old=JSON.parse(localStorage.getItem(oldPartyKey)||'[]');
- if(Array.isArray(old)){
-  ['Customer','Karigar'].forEach(type=>{
-   if(data[type].length===0){
-    data[type]=old.filter(p=>p.type===type).map(p=>({
-     name:p.name||'',
-     mobile:p.mobile||'',
-     contact:p.contact||'',
-     gst:p.gst||'',
-     address:p.address||'',
-     city:p.city||'',
-     state:p.state||'',
-     salesman:p.salesman||'',
-     date:p.date||''
-    }));
-   }
-  });
- }
-}catch(e){}
-
-function persist(){
- localStorage.setItem(dataKey,JSON.stringify(data));
-}
-
-function buildTabs(){
- document.getElementById('masterTabs').innerHTML=
- Object.keys(masters).map(k=>
- `<button type="button" class="${k===current?'active':'secondary'}"
- onclick="openMaster('${k}')">${k} Master</button>`
- ).join('');
-}
-
-function openMaster(k){
- current=k;
- editing=null;
- buildTabs();
- document.getElementById('formTitle').textContent=k+' Master Form';
- document.getElementById('listTitle').textContent=k+' Records';
- document.getElementById('search').value='';
- buildFields();
- clearForm();
- render();
-}
-
-function buildFields(){
- const area=document.getElementById('fields');
- area.innerHTML=masters[current].map(f=>{
-  let id=f[0],label=f[1],type=f[2],required=f[3]===true;
-  let control='';
-
-  if(type==='select'){
-   control=`<select id="${id}" ${required?'required':''}>
-   <option value="">Select ${label}</option>
-   ${f[4].map(v=>`<option value="${v}">${v}</option>`).join('')}
-   </select>`;
-  }else{
-   control=`<input id="${id}" type="${type}" ${required?'required':''}
-   ${type==='number'?'step="any"':''} placeholder="Enter ${label}">`;
-  }
-
-  let wide=['address','description'].includes(id)?'wide':'';
-  return `<div class="field ${wide}">
-  <label>${label}${required?' *':''}</label>${control}</div>`;
- }).join('');
-}
-
-function clearForm(){
- document.getElementById('masterForm').reset();
- editing=null;
- document.getElementById('saveBtn').textContent='Save '+current;
- document.getElementById('message').textContent=
- 'Date: '+new Date().toLocaleDateString('en-IN');
-}
-
-function saveRecord(){
- const form=document.getElementById('masterForm');
- if(!form.checkValidity()){
-  form.reportValidity();
-  return;
- }
-
- const record={};
- masters[current].forEach(f=>{
-  let el=document.getElementById(f[0]);
-  record[f[0]]=el.value.trim();
- });
-
- record.date=new Date().toISOString();
-
- if(editing===null){
-  data[current].push(record);
- }else{
-  data[current][editing]=record;
- }
-
- try{
-  persist();
-  render();
-  clearForm();
-  document.getElementById('message').textContent=
-  current+' saved successfully!';
- }catch(e){
-  if(editing===null)data[current].pop();
-  document.getElementById('message').textContent=
-  'Save error: '+e.message;
- }
-}
-
-function editRecord(i){
- const record=data[current][i];
- if(!record)return;
-
- editing=i;
- masters[current].forEach(f=>{
-  document.getElementById(f[0]).value=record[f[0]]||'';
- });
-
- document.getElementById('saveBtn').textContent='Save Changes';
- document.getElementById('message').textContent='Editing record';
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function deleteRecord(i){
- if(!confirm('Delete this record?'))return;
-
- const old=data[current][i];
- data[current].splice(i,1);
-
- try{
-  persist();
-  render();
-  clearForm();
-  document.getElementById('message').textContent='Record deleted.';
- }catch(e){
-  data[current].splice(i,0,old);
-  document.getElementById('message').textContent='Delete error.';
- }
-}
-
-function esc(v){
- return String(v??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function render(){
- const fields=masters[current];
- const q=document.getElementById('search').value.toLowerCase();
-
- document.getElementById('tableHead').innerHTML=
- '<tr>'+fields.map(f=>`<th>${esc(f[1])}</th>`).join('')+
- '<th>Actions</th></tr>';
-
- const rows=data[current].map((r,i)=>({r,i})).filter(x=>
- fields.some(f=>String(x.r[f[0]]||'').toLowerCase().includes(q))
- );
-
- document.getElementById('records').innerHTML=rows.map(({r,i})=>
- '<tr>'+fields.map(f=>`<td>${esc(r[f[0]])}</td>`).join('')+
- `<td><button type="button" class="secondary" onclick="editRecord(${i})">Edit</button>
- <button type="button" class="danger" onclick="deleteRecord(${i})">Delete</button></td></tr>`
- ).join('');
-
- document.getElementById('count').textContent=
- rows.length+' '+current+' records';
-}
-
-buildTabs();
-openMaster('Customer');
-</script>
-</body>
-</html>
+Customer:[['name','Party Name','text',true],['mobile','Mobile Number','tel',true],['contact','Contact Person','text'],['gst','GST Number','text'],['address','Address','text'],['city','City','text'],['state','State','text'],['salesman','Handled By Salesman','text']],
+Karigar:[['name','Karigar Name','text',true],['mobile','Mobile Number','tel',true],['contact','Contact Person','text'],['gst','GST Number','text'],['address','Address','text'],['city','City','text'],['state','State','text'],['salesman','Handled By Salesman','text']],
+Item:[['head','Item Head','text',true],['subitem','Sub-Item','text',true],['group','Group','text'],['touch','Default Touch %','number'],['saleOption','Sale Option','select',true,['Per Gram','Per Piece']]],
+Salesman:[['name','Salesman Name','text',true],['mobile','Mobile Number','tel'],['joinDate','Join Date','date'],['employeeId','ID','text'],['status','Status','select',true,['Active','Inactive']]],
+Bank:[['name','Bank Name','text',true],['branch','Branch Name','text'],['account','Account Name / Number','text'],['ifsc','IFSC Code','text'],['opening','Opening Balance','number']],
+Cash:[['name','Cash Account Name','text',true],['opening','Opening Balance','number'],['remark','Remark','text']],
+Courier:[['name','Courier Name','text',true],['mobile','Contact Number','tel'],['address','Address','text']],
+Expenses:[['name','Expense Category','text',true],['description','Description','text'],['status','Status','select',true,['Active','Inactive']]]};
+let current='Customer',editing=null,data={},txs=[],txType='Customer Out Challan',editingTx=null;
+try{data=JSON.parse(localStorage.getItem(dataKey)||'{}');if(!data||typeof data!=='object'||Array.isArray(data))data={};}catch(e){data={};}
+Object.keys(masters).forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
+try{const old=JSON.parse(localStorage.getItem(oldPartyKey)||'[]');if(Array.isArray(old))['Customer','Karigar'].forEach(type=>{if(data[type].length===0)data[type]=old.filter(p=>p.type===type).map(p=>({name:p.name||'',mobile:p.mobile||'',contact:p.contact||'',gst:p.gst||'',address:p.address||'',city:p.city||'',state:p.state||'',salesman:p.salesman||'',date:p.date||''}));});}catch(e){}
+try{txs=JSON.parse(localStorage.getItem(txKey)||'[]');if(!Array.isArray(txs))txs=[];}catch(e){txs=[]}
+function persist(){localStorage.setItem(dataKey,JSON.stringify(data))}
+function showSection(s){document.getElementById('masterSection').classList.toggle('hidden',s!=='master');document.getElementById('transactionSection').classList.toggle('hidden',s!=='transaction');document.getElementById('masterNav').classList.toggle('active',s==='master');document.getElementById('transNav').classList.toggle('active',s==='transaction');if(s==='transaction'){buildTxTabs();populateTxOptions();newTx();renderTxList()}}
+function buildTabs(){document.getElementById('masterTabs').innerHTML=Object.keys(masters).map(k=>`<button type="button" class="${k===current?'active':'secondary'}" onclick="openMaster('${k}')">${k} Master</button>`).join('')}
+function openMaster(k){current=k;editing=null;buildTabs();document.getElementById('formTitle').textContent=k+' Master Form';document.getElementById('listTitle').textContent=k+' Records';document.getElementById('search').value='';buildFields();clearForm();render()}
+function buildFields(){document.getElementById('fields').innerHTML=masters[current].map(f=>{let id=f[0],label=f[1],type=f[2],req=f[3]===true;let c=type==='select'?`<select id="${id}" ${req?'required':''}><option value="">Select ${label}</option>${f[4].map(v=>`<option>${v}</option>`).join('')}</select>`:`<input id="${id}" type="${type}" ${req?'required':''} ${type==='number'?'step="any"':''} placeholder="Enter ${label}">`;return `<div class="field ${['address','description'].includes(id)?'wide':''}"><label>${label}${req?' *':''}</label>${c}</div>`}).join('')}
+function clearForm(){document.getElementById('masterForm').reset();editing=null;document.getElementById('saveBtn').textContent='Save '+current;document.getElementById('message').textContent='Date: '+new Date().toLocaleDateString('en-IN')}
+function saveRecord(){let f=document.getElementById('masterForm');if(!f.checkValidity()){f.reportValidity();return}let r={};masters[current].forEach(x=>r[x[0]]=document.getElementById(x[0]).value.trim());r.date=new Date().toISOString();if(editing===null)data[current].push(r);else data[current][editing]=r;try{persist();render();clearForm();document.getElementById('message').textContent=current+' saved successfully!';populateTxOptions()}catch(e){document.getElementById('message').textContent='Save error: '+e.message}}
+function editRecord(i){let r=data[current][i];if(!r)return;editing=i;masters[current].forEach(f=>document.getElementById(f[0]).value=r[f[0]]||'');document.getElementById('saveBtn').textContent='Save Changes';document.getElementById('message').textContent='Editing record';window.scrollTo({top:0,behavior:'smooth'})}
+function deleteRecord(i){if(!confirm('Delete this master record?'))return;data[current].splice(i,1);persist();render();clearForm()}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let fs=masters[current],q=document.getElementById('search').value.toLowerCase();document.getElementById('tableHead').innerHTML='<tr>'+fs.map(f=>`<th>${esc(f[1])}</th>`).join('')+'<th>Actions</th></tr>';let rows=data[current].map((r,i)=>({r,i})).filter(x=>fs.some(f=>String(x.r[f[0]]||'').toLowerCase().includes(q)));document.getElementById('records').innerHTML=rows.map(({r,i})=>'<tr>'+fs.map(f=>`<td>${esc(r[f[0]])}</td>`).join('')+`<td><button class="secondary" onclick="editRecord(${i})">Edit</button> <button class="danger" onclick="deleteRecord(${i})">Delete</button></td></tr>`).join('');document.getElementById('count').textContent=rows.length+' '+current+' records'}
+const txTypes=['Customer Out Challan','Customer In Challan','Karigar Out Challan','Karigar In Challan','Rate Cut','Stock JV','Cash Transaction','Bank Transaction','Expenses Transaction'];
+function buildTxTabs(){document.getElementById('transTabs').innerHTML=txTypes.map(t=>`<button class="${t===txType?'active':'secondary'}" onclick="setTxType('${t}')">${t}</button>`).join('')}
+function setTxType(t){txType=t;editingTx=null;buildTxTabs();newTx()}
+function populateTxOptions(){let partyTypes=txType.includes('Karigar')?['Karigar']:txType.includes('Customer')?['Customer']:['Customer','Karigar'];let parties=partyTypes.flatMap(k=>data[k].map(x=>({name:x.name,type:k})));document.getElementById('txParty').innerHTML='<option value="">Select Party (optional)</option>'+parties.map(p=>`<option value="${esc(p.type+'|'+p.name)}">${esc(p.name)} (${p.type})</option>`).join('');document.getElementById('txSalesman').innerHTML='<option value="">Select Salesman</option>'+data.Salesman.filter(x=>x.status!=='Inactive').map(x=>`<option>${esc(x.name)}</option>`).join('');document.getElementById('courier').innerHTML='<option value="">Select Courier</option>'+data.Courier.map(x=>`<option>${esc(x.name)}</option>`).join('')}
+function newTx(){editingTx=null;document.getElementById('txDate').value=new Date().toISOString().slice(0,10);document.getElementById('txNo').value='UR-'+txType.replace(/[^A-Z]/g,'').slice(0,4).toUpperCase()+'-'+String(Date.now()).slice(-7);['silverRate','txFine','txAmount','courierCharge','gst','cashReceived','cashPayment','roundOff'].forEach(id=>{let e=document.getElementById(id);if(e)e.value=id==='gst'||id==='cashReceived'||id==='cashPayment'||id==='roundOff'||id==='courierCharge'?'0':''});document.getElementById('txRemark').value='';document.getElementById('txParty').value='';document.getElementById('txMode').value='Cash';document.getElementById('txDirection').value='DR';document.getElementById('delivery').value='Office';document.getElementById('txMessage').textContent='';document.getElementById('itemRows').innerHTML='';let challan=txType.includes('Challan');document.getElementById('itemsArea').classList.toggle('hidden',!challan);document.getElementById('cashRound').classList.toggle('hidden',!txType.startsWith('Customer'));['rateField','gstField','courierField','courierChargeField'].forEach(id=>document.getElementById(id).classList.toggle('hidden',!challan));document.getElementById('fineField').classList.toggle('hidden',!['Rate Cut','Stock JV'].includes(txType));document.getElementById('amountField').classList.toggle('hidden',!['Rate Cut','Cash Transaction','Bank Transaction','Expenses Transaction'].includes(txType));document.getElementById('typeField').classList.toggle('hidden',!['Rate Cut','Cash Transaction','Bank Transaction','Expenses Transaction'].includes(txType));document.getElementById('directionField').classList.toggle('hidden',!['Stock JV','Cash Transaction','Bank Transaction'].includes(txType));document.getElementById('txTitle').textContent=txType;if(challan)addItem();populateTxOptions();calcAll()}
+function toggleCourier(){document.getElementById('courierSelectField').classList.toggle('hidden',document.getElementById('delivery').value!=='Courier')}
+function cashDirection(which){if(which==='received'&&Number(cashReceived.value)>0)cashPayment.value=0;if(which==='payment'&&Number(cashPayment.value)>0)cashReceived.value=0;calcAll()}
+function addItem(){let div=document.createElement('div');div.className='itemrow';div.innerHTML=`<div class="itemgrid">
+<div><label>Item Head</label><select class="ihead" onchange="loadSub(this)"><option value="">Select</option>${[...new Set(data.Item.map(x=>x.head))].map(x=>`<option>${esc(x)}</option>`).join('')}</select></div>
+<div><label>Sub-Item</label><select class="isub"><option value="">Select</option></select></div>
+<div><label>Pcs</label><input class="ipcs" type="number" step="any" value="0" oninput="calcAll()"></div>
+<div><label>Gross Wt</label><input class="igross" type="number" step="any" value="0" oninput="calcAll()"></div>
+<div><label>Less Wt</label><input class="iless" type="number" step="any" value="0" oninput="calcAll()"></div>
+<div><label>Net Wt</label><input class="inet" type="number" readonly></div>
+<div><label>Touch %</label><input class="itouch" type="number" step="any" value="100" oninput="calcAll()"></div>
+<div><label>Fine Wt</label><input class="ifine" type="number" readonly></div>
+<div><label>Sale Option</label><select class="ioption" onchange="calcAll()"><option>Per Gram</option><option>Per Piece</option></select></div>
+<div><label>Labour Rate</label><input class="ilabour" type="number" step="any" value="0" oninput="calcAll()"></div>
+<div><label>Labour Amount</label><input class="ilabamt" type="number" readonly></div>
+<div><label>Metal Amount</label><input class="imetal" type="number" readonly></div></div><div class="actions"><button type="button" class="danger" onclick="this.closest('.itemrow').remove();calcAll()">Remove Item</button></div>`;document.getElementById('itemRows').appendChild(div)}
+function loadSub(sel){let row=sel.closest('.itemrow'),head=sel.value,subs=data.Item.filter(x=>x.head===head);row.querySelector('.isub').innerHTML='<option value="">Select</option>'+subs.map(x=>`<option>${esc(x.subitem)}</option>`).join('');let def=subs[0];if(def){row.querySelector('.itouch').value=def.touch||100;row.querySelector('.ioption').value=def.saleOption||'Per Gram'}calcAll()}
+function calcAll(){let fine=0,metal=0,lab=0;document.querySelectorAll('.itemrow').forEach(r=>{let pcs=+r.querySelector('.ipcs').value||0,g=+r.querySelector('.igross').value||0,l=+r.querySelector('.iless').value||0,t=+r.querySelector('.itouch').value||0,n=Math.max(0,g-l),f=n*t/100,lr=+r.querySelector('.ilabour').value||0,la=(r.querySelector('.ioption').value==='Per Piece'?pcs:f)*lr,ma=f*(+document.getElementById('silverRate').value||0);r.querySelector('.inet').value=n.toFixed(3);r.querySelector('.ifine').value=f.toFixed(3);r.querySelector('.ilabamt').value=la.toFixed(2);r.querySelector('.imetal').value=ma.toFixed(2);fine+=f;metal+=ma;lab+=la});let gst=(metal+lab)*(+document.getElementById('gst').value||0)/100,cc=+document.getElementById('courierCharge').value||0,ro=+document.getElementById('roundOff').value||0,total=metal+lab+gst+cc+ro;document.getElementById('totals').textContent=`Fine: ${fine.toFixed(3)} g | Metal: ₹${metal.toFixed(2)} | Labour: ₹${lab.toFixed(2)} | GST: ₹${gst.toFixed(2)} | Courier: ₹${cc.toFixed(2)} | Round Off: ₹${ro.toFixed(2)} | Final: ₹${total.toFixed(2)}`}
+function collectTx(){let rows=[...document.querySelectorAll('.itemrow')].map(r=>({head:r.querySelector('.ihead').value,subitem:r.querySelector('.isub').value,pcs:+r.querySelector('.ipcs').value||0,gross:+r.querySelector('.igross').value||0,less:+r.querySelector('.iless').value||0,net:+r.querySelector('.inet').value||0,touch:+r.querySelector('.itouch').value||0,fine:+r.querySelector('.ifine').value||0,saleOption:r.querySelector('.ioption').value,labourRate:+r.querySelector('.ilabour').value||0,labourAmount:+r.querySelector('.ilabamt').value||0,metalAmount:+r.querySelector('.imetal').value||0}));let fine=rows.reduce((a,x)=>a+x.fine,0),metal=rows.reduce((a,x)=>a+x.metalAmount,0),lab=rows.reduce((a,x)=>a+x.labourAmount,0),gst=(metal+lab)*(+document.getElementById('gst').value||0)/100,cc=+document.getElementById('courierCharge').value||0,ro=+document.getElementById('roundOff').value||0,total=metal+lab+gst+cc+ro;return {id:editingTx||('tx-'+Date.now()),type:txType,date:document.getElementById('txDate').value,no:document.getElementById('txNo').value,party:document.getElementById('txParty').value,salesman:document.getElementById('txSalesman').value,rate:+document.getElementById('silverRate').value||0,gstRate:+document.getElementById('gst').value||0,delivery:document.getElementById('delivery').value,courier:document.getElementById('courier').value,courierCharge:cc,items:rows,fine:+(fine+(+document.getElementById('txFine').value||0)).toFixed(3),metal,labour:lab,gstAmount:gst,roundOff:ro,total:total+(+document.getElementById('txAmount').value||0),amount:+document.getElementById('txAmount').value||0,cashReceived:+document.getElementById('cashReceived').value||0,cashPayment:+document.getElementById('cashPayment').value||0,mode:document.getElementById('txMode').value,direction:document.getElementById('txDirection').value,remark:document.getElementById('txRemark').value,status:'Active',updatedAt:new Date().toISOString()}}
+function saveTx(){if(!document.getElementById('txDate').value){alert('Date select karein');return}if(Number(cashReceived.value)>0&&Number(cashPayment.value)>0){alert('Cash Received aur Cash Payment mein se ek hi amount bharein.');return}let r=collectTx();if(editingTx){let i=txs.findIndex(x=>x.id===editingTx);if(i>=0)txs[i]=r}else txs.unshift(r);try{localStorage.setItem(txKey,JSON.stringify(txs));document.getElementById('txMessage').textContent='Transaction saved. Voucher: '+r.no;renderTxList();newTx()}catch(e){alert('Save error: '+e.message)}}
+function renderTxList(){let q=(document.getElementById('txSearch')?.value||'').toLowerCase(),rows=txs.filter(x=>(x.no+x.type+x.party).toLowerCase().includes(q));document.getElementById('txList').innerHTML=rows.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.no)}</td><td>${esc(x.type)}</td><td>${esc(x.party)}</td><td>${Number(x.total||x.amount||0).toFixed(2)}</td><td>${esc(x.status)}</td><td><button class="secondary" onclick="openTx('${x.id}')">Open / Edit</button> <button class="danger" onclick="cancelTx('${x.id}')">Cancel</button></td></tr>`).join('');document.getElementById('txCount').textContent=rows.length+' transactions'}
+function openTx(id){let x=txs.find(t=>t.id===id);if(!x)return;setTxType(x.type);editingTx=id;document.getElementById('txDate').value=x.date;document.getElementById('txNo').value=x.no;document.getElementById('txParty').value=x.party||'';document.getElementById('txSalesman').value=x.salesman||'';document.getElementById('silverRate').value=x.rate||'';document.getElementById('gst').value=x.gstRate||0;document.getElementById('courierCharge').value=x.courierCharge||0;document.getElementById('roundOff').value=x.roundOff||0;document.getElementById('cashReceived').value=x.cashReceived||0;document.getElementById('cashPayment').value=x.cashPayment||0;document.getElementById('txFine').value=x.fine||0;document.getElementById('txAmount').value=x.amount||0;document.getElementById('txMode').value=x.mode||'Cash';document.getElementById('txDirection').value=x.direction||'DR';document.getElementById('txRemark').value=x.remark||'';document.getElementById('itemRows').innerHTML='';(x.items||[]).forEach(it=>{addItem();let r=document.querySelectorAll('.itemrow');r=r[r.length-1];r.querySelector('.ihead').value=it.head;loadSub(r.querySelector('.ihead'));r.querySelector('.isub').value=it.subitem;r.querySelector('.ipcs').value=it.pcs;r.querySelector('.igross').value=it.gross;r.querySelector('.iless').value=it.less;r.querySelector('.itouch').value=it.touch;r.querySelector('.ioption').value=it.saleOption;r.querySelector('.ilabour').value=it.labourRate});calcAll();window.scrollTo({top:0,behavior:'smooth'});document.getElementById('txMessage').textContent='Editing '+x.no}
+function cancelTx(id){if(!confirm('Is voucher ko cancel karein? Record audit ke liye rahega.'))return;let x=txs.find(t=>t.id===id);if(x){x.status='Cancelled';x.cancelledAt=new Date().toISOString();localStorage.setItem(txKey,JSON.stringify(txs));renderTxList()}}
+buildTabs();openMaster('Customer');showSection('master');
+</script></body></html>
