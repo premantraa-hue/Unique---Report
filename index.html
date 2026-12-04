@@ -73,50 +73,134 @@ th{background:#edf4ff}.tablewrap{overflow:auto}
 </section>
 </main>
 <script>
-let type='Customer',editing=null;
-const key='unique_report_parties_v1';
-let parties=JSON.parse(localStorage.getItem(key)||'[]');
-function persist(){localStorage.setItem(key,JSON.stringify(parties))}
-function changeType(t){
-type=t;editing=null;
-customerTab.className=t==='Customer'?'active':'secondary';
-karigarTab.className=t==='Karigar'?'active':'secondary';
-formTitle.textContent=t+' Master Form';
-saveBtn.textContent='Save '+t;resetForm();render();
+let type = 'Customer';
+let editing = null;
+const key = 'unique_report_parties_v1';
+
+const $ = id => document.getElementById(id);
+
+let parties = [];
+try {
+  parties = JSON.parse(localStorage.getItem(key) || '[]');
+  if (!Array.isArray(parties)) parties = [];
+} catch(e) {
+  parties = [];
 }
-function resetForm(){
-partyForm.reset();editing=null;
-saveBtn.textContent='Save '+type;
-message.textContent='Date: '+new Date().toLocaleDateString('en-IN');
+
+function persist() {
+  localStorage.setItem(key, JSON.stringify(parties));
 }
-partyForm.addEventListener('submit',e=>{
-e.preventDefault();
-let p={type,name:name.value.trim(),mobile:mobile.value.trim(),contact:contact.value.trim(),gst:gst.value.trim().toUpperCase(),salesman:salesman.value.trim(),address:address.value.trim(),city:city.value.trim(),state:state.value.trim(),date:new Date().toISOString()};
-if(!p.name||!p.mobile)return;
-if(editing!==null)parties[editing]=p;else parties.push(p);
-persist();resetForm();render();
-message.textContent=type+' saved successfully.';
+
+function changeType(t) {
+  type = t;
+  editing = null;
+  $('customerTab').className = t === 'Customer' ? 'active' : 'secondary';
+  $('karigarTab').className = t === 'Karigar' ? 'active' : 'secondary';
+  $('formTitle').textContent = t + ' Master Form';
+  resetForm();
+  render();
+}
+
+function resetForm() {
+  $('partyForm').reset();
+  editing = null;
+  $('saveBtn').textContent = 'Save ' + type;
+  $('message').textContent = 'Date: ' + new Date().toLocaleDateString('en-IN');
+}
+
+$('partyForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const p = {
+    type: type,
+    name: $('name').value.trim(),
+    mobile: $('mobile').value.trim(),
+    contact: $('contact').value.trim(),
+    gst: $('gst').value.trim().toUpperCase(),
+    salesman: $('salesman').value.trim(),
+    address: $('address').value.trim(),
+    city: $('city').value.trim(),
+    state: $('state').value.trim(),
+    date: new Date().toISOString()
+  };
+
+  if (!p.name || !p.mobile) {
+    $('message').textContent = 'Party Name aur Mobile Number bhariye.';
+    return;
+  }
+
+  if (editing !== null) {
+    parties[editing] = p;
+  } else {
+    parties.push(p);
+  }
+
+  try {
+    persist();
+    resetForm();
+    render();
+    $('message').textContent = type + ' saved successfully.';
+  } catch(error) {
+    $('message').textContent = 'Save nahi hua. Browser storage check karein.';
+  }
 });
-function editParty(i){
-let p=parties[i];if(!p)return;
-if(p.type!==type)return;
-editing=i;
-['name','mobile','contact','gst','salesman','address','city','state'].forEach(k=>document.getElementById(k).value=p[k]||'');
-saveBtn.textContent='Save Changes';
-message.textContent='Editing existing party';
-window.scrollTo({top:0,behavior:'smooth'});
+
+function editParty(i) {
+  const p = parties[i];
+  if (!p || p.type !== type) return;
+
+  editing = i;
+  ['name','mobile','contact','gst','salesman','address','city','state']
+    .forEach(k => $(k).value = p[k] || '');
+
+  $('saveBtn').textContent = 'Save Changes';
+  $('message').textContent = 'Editing existing party';
+  window.scrollTo({top:0, behavior:'smooth'});
 }
-function deleteParty(i){
-if(!confirm('Delete this party record?'))return;
-parties.splice(i,1);persist();render();resetForm();
+
+function deleteParty(i) {
+  if (!confirm('Delete this party record?')) return;
+  parties.splice(i, 1);
+  persist();
+  render();
+  resetForm();
 }
-function render(){
-let q=search.value.toLowerCase();
-let rows=parties.map((p,i)=>({p,i})).filter(x=>x.p.type===type&&Object.values(x.p).join(' ').toLowerCase().includes(q));
-records.innerHTML=rows.map(({p,i})=>`<tr><td>${esc(p.name)}</td><td>${esc(p.mobile)}</td><td>${esc(p.contact)}</td><td>${esc(p.gst)}</td><td>${esc(p.city)}</td><td>${esc(p.salesman)}</td><td><button class="secondary" onclick="editParty(${i})">Edit</button> <button class="danger" onclick="deleteParty(${i})">Delete</button></td></tr>`).join('');
-count.textContent=rows.length+' '+type+' records';
+
+function render() {
+  const q = $('search').value.toLowerCase();
+
+  const rows = parties
+    .map((p,i) => ({p,i}))
+    .filter(x => x.p.type === type &&
+      Object.values(x.p).join(' ').toLowerCase().includes(q));
+
+  $('records').innerHTML = rows.map(({p,i}) => `
+    <tr>
+      <td>${esc(p.name)}</td>
+      <td>${esc(p.mobile)}</td>
+      <td>${esc(p.contact)}</td>
+      <td>${esc(p.gst)}</td>
+      <td>${esc(p.city)}</td>
+      <td>${esc(p.salesman)}</td>
+      <td>
+        <button class="secondary" onclick="editParty(${i})">Edit</button>
+        <button class="danger" onclick="deleteParty(${i})">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+
+  $('count').textContent = rows.length + ' ' + type + ' records';
 }
-function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function esc(v) {
+  return String(v || '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#39;'
+  }[c]));
+}
+
+$('search').addEventListener('input', render);
+
 changeType('Customer');
 </script>
 </body>
