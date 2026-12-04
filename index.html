@@ -3,75 +3,137 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UNIQUE REPORT</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#102a43;font-family:Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#102a43;font-family:Arial,sans-serif}
 header{background:#00152a;color:white;padding:18px}
-header h2{margin:0;font-size:23px}header p{margin:6px 0 0;color:#bfdafe;font-size:12px}
+header h2{margin:0;font-size:23px}
+header p{margin:6px 0 0;color:#bfdafe;font-size:12px}
 main{max-width:1100px;margin:auto;padding:16px}
-h3{margin:8px 0 14px}.tabs{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
-button{border:0;border-radius:7px;padding:11px 15px;background:#00152a;color:white;font-weight:600;cursor:pointer}
+h3{margin:8px 0 14px}
+.tabs,.actions{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
+button{border:0;border-radius:7px;padding:12px 16px;background:#00152a;color:white;font-weight:600;cursor:pointer}
 button.secondary{background:white;color:#102a43;border:1px solid #c3c6ce}
-button.danger{background:#ba1a1a}
+button.danger{background:#ba1a1a;color:white}
 .panel{background:white;border:1px solid #d5deea;border-radius:12px;padding:16px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
-input{width:100%;padding:12px;border:1px solid #c3c6ce;border-radius:7px;font-size:15px;background:white}
-.field{min-width:0}.wide{grid-column:1/-1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+label{font-size:14px;display:block;margin-bottom:6px}
+input{width:100%;padding:13px;border:1px solid #c3c6ce;border-radius:8px;font-size:16px}
+.field{min-width:0}
+.wide{grid-column:1/-1}
 table{width:100%;border-collapse:collapse;min-width:650px}
 th,td{text-align:left;padding:11px;border-bottom:1px solid #e2e8f0;font-size:13px}
-th{background:#edf4ff}.tablewrap{overflow:auto}
-.small{color:#64748b;font-size:12px}
-.active{background:#44617d!important;color:white!important}
-@media(max-width:550px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:10px}}
+th{background:#edf4ff}
+.tablewrap{overflow:auto}
+.small{color:#64748b;font-size:13px}
+.active{background:#44617d}
+#message{font-weight:600}
+@media(max-width:550px){
+.grid{grid-template-columns:1fr}
+.wide{grid-column:auto}
+main{padding:10px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <h2>UNIQUE REPORT</h2>
 <p>Smart Silver Jewellery Business & Accounting</p>
 </header>
+
 <main>
 <h3>Master Directory — Customer & Karigar</h3>
 <p class="small">ग्राहक और कारीगर मास्टर • Party Management</p>
+
 <div class="tabs">
 <button id="customerTab" onclick="changeType('Customer')">Customer Master</button>
 <button id="karigarTab" class="secondary" onclick="changeType('Karigar')">Karigar Master</button>
 </div>
+
 <section class="panel">
 <h3 id="formTitle">Customer Master Form</h3>
-<form id="partyForm">
+
+<form id="partyForm" onsubmit="return false">
 <div class="grid">
-<div class="field wide"><label>Party Name *</label><input id="name" required placeholder="Enter party name"></div>
-<div class="field"><label>Mobile Number *</label><input id="mobile" required inputmode="tel" placeholder="Mobile number"></div>
-<div class="field"><label>Contact Person</label><input id="contact" placeholder="Contact person"></div>
-<div class="field"><label>GST Number</label><input id="gst" placeholder="GSTIN (optional)"></div>
-<div class="field"><label>Assigned Salesman</label><input id="salesman" placeholder="Salesman name"></div>
-<div class="field wide"><label>Address</label><input id="address" placeholder="Full address"></div>
-<div class="field"><label>City</label><input id="city" placeholder="City"></div>
-<div class="field"><label>State</label><input id="state" placeholder="State"></div>
+
+<div class="field wide">
+<label>Party Name *</label>
+<input id="name" required placeholder="Enter party name">
 </div>
+
+<div class="field">
+<label>Mobile Number *</label>
+<input id="mobile" required inputmode="tel" placeholder="Mobile number">
+</div>
+
+<div class="field">
+<label>Contact Person</label>
+<input id="contact" placeholder="Contact person">
+</div>
+
+<div class="field">
+<label>GST Number</label>
+<input id="gst" placeholder="GSTIN (optional)">
+</div>
+
+<div class="field">
+<label>Assigned Salesman</label>
+<input id="salesman" placeholder="Salesman name">
+</div>
+
+<div class="field wide">
+<label>Address</label>
+<input id="address" placeholder="Full address">
+</div>
+
+<div class="field">
+<label>City</label>
+<input id="city" placeholder="City">
+</div>
+
+<div class="field">
+<label>State</label>
+<input id="state" placeholder="State">
+</div>
+
+</div>
+
 <div class="actions">
-<button type="submit" id="saveBtn">Save Party</button>
+<button type="button" id="saveBtn" onclick="saveParty()">Save Customer</button>
 <button type="button" class="secondary" onclick="resetForm()">Clear Form</button>
 </div>
-<p class="small" id="message">Date and party records are stored in this browser.</p>
+
+<p class="small" id="message">Date: -</p>
 </form>
 </section>
+
 <section class="panel">
 <h3>Search & Previous Records</h3>
 <input id="search" placeholder="Search Party Name, Mobile, City or GST..." oninput="render()">
+
 <div class="tablewrap">
 <table>
-<thead><tr><th>Party Name</th><th>Mobile</th><th>Contact Person</th><th>GSTIN</th><th>City</th><th>Salesman</th><th>Actions</th></tr></thead>
+<thead>
+<tr>
+<th>Party Name</th>
+<th>Mobile</th>
+<th>Contact Person</th>
+<th>GSTIN</th>
+<th>City</th>
+<th>Salesman</th>
+<th>Actions</th>
+</tr>
+</thead>
 <tbody id="records"></tbody>
 </table>
 </div>
 <p class="small" id="count"></p>
 </section>
 </main>
+
 <script>
 let type = 'Customer';
 let editing = null;
@@ -80,6 +142,7 @@ const key = 'unique_report_parties_v1';
 const $ = id => document.getElementById(id);
 
 let parties = [];
+
 try {
   parties = JSON.parse(localStorage.getItem(key) || '[]');
   if (!Array.isArray(parties)) parties = [];
@@ -108,8 +171,13 @@ function resetForm() {
   $('message').textContent = 'Date: ' + new Date().toLocaleDateString('en-IN');
 }
 
-$('partyForm').addEventListener('submit', function(e) {
-  e.preventDefault();
+function saveParty() {
+  const form = $('partyForm');
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
 
   const p = {
     type: type,
@@ -129,6 +197,8 @@ $('partyForm').addEventListener('submit', function(e) {
     return;
   }
 
+  const oldEditing = editing;
+
   if (editing !== null) {
     parties[editing] = p;
   } else {
@@ -137,33 +207,49 @@ $('partyForm').addEventListener('submit', function(e) {
 
   try {
     persist();
-    resetForm();
     render();
-    $('message').textContent = type + ' saved successfully.';
+    resetForm();
+    $('message').textContent = type + ' saved successfully!';
   } catch(error) {
-    $('message').textContent = 'Save nahi hua. Browser storage check karein.';
+    if (oldEditing !== null) {
+      $('message').textContent = 'Save error: ' + error.message;
+    } else {
+      parties.pop();
+      $('message').textContent = 'Save error: ' + error.message;
+    }
   }
-});
+}
 
 function editParty(i) {
   const p = parties[i];
   if (!p || p.type !== type) return;
 
   editing = i;
+
   ['name','mobile','contact','gst','salesman','address','city','state']
-    .forEach(k => $(k).value = p[k] || '');
+  .forEach(k => $(k).value = p[k] || '');
 
   $('saveBtn').textContent = 'Save Changes';
   $('message').textContent = 'Editing existing party';
-  window.scrollTo({top:0, behavior:'smooth'});
+
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function deleteParty(i) {
   if (!confirm('Delete this party record?')) return;
-  parties.splice(i, 1);
-  persist();
-  render();
-  resetForm();
+
+  const old = parties[i];
+  parties.splice(i,1);
+
+  try {
+    persist();
+    render();
+    resetForm();
+    $('message').textContent = 'Record deleted successfully.';
+  } catch(e) {
+    parties.splice(i,0,old);
+    $('message').textContent = 'Delete error: ' + e.message;
+  }
 }
 
 function render() {
@@ -194,12 +280,13 @@ function render() {
 
 function esc(v) {
   return String(v || '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;',
-    '"':'&quot;', "'":'&#39;'
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
   }[c]));
 }
-
-$('search').addEventListener('input', render);
 
 changeType('Customer');
 </script>
